@@ -24,8 +24,8 @@ async def create_simple_report(
     yandex_client: YandexDiskClient,
 ) -> str:
     now = datetime.now()
-    filename = f'qrkot_report_{now.strftime(settings.report_format)}.xlsx'
-    upload_url, file_path = await yandex_client.create_excel_file(filename)
+    report_date = now.strftime(settings.report_format)
+    filename = f'qrkot_report_{report_date}.xlsx'
 
     output = BytesIO()
     workbook = xlsxwriter.Workbook(output, {'in_memory': True})
