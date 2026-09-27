@@ -25,7 +25,12 @@ async def create_simple_report(
 ) -> str:
     now = datetime.now()
     report_date = now.strftime(settings.report_format)
+    title_date = now.strftime('%d.%m.%Y')
+
     filename = f'qrkot_report_{report_date}.xlsx'
+    report_title = f'Отчёт от {title_date}'
+
+    upload_url, file_path = await yandex_client.create_excel_file(filename)
 
     output = BytesIO()
     workbook = xlsxwriter.Workbook(output, {'in_memory': True})
@@ -58,7 +63,7 @@ async def create_simple_report(
         0,
         0,
         2,
-        f'Отчёт от {now.strftime("%d.%m.%Y")}',
+        report_title,
         title_format,
     )
     worksheet.write_row(
