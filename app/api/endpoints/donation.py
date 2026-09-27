@@ -17,6 +17,7 @@ router = APIRouter()
 @router.post(
     '/',
     response_model=DonationDBShort,
+    response_model_exclude_none=True,
     summary='Создать пожертвование',
 )
 async def create_donation(
