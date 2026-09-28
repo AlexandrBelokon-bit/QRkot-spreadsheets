@@ -12,6 +12,7 @@ REPORTS_FOLDER = 'QRKot Reports'
 
 
 class YandexDiskClient:
+
     def __init__(self, token: str):
         self.headers = {'Authorization': f'OAuth {token}'}
         self._client: Optional[httpx.AsyncClient] = None
